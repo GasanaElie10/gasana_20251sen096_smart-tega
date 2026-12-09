@@ -1,0 +1,1 @@
+sheet_no,survey_date,trip_start_time,route_id,direction_id,bus_type,capacity_seated,capacity_standing,stop_sequence,gtfs_stop_id,gtfs_stop_name,real_stop_name,time_left,boardings,alightings,notes

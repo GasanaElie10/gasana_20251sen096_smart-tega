@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route 101 Counting Sheet</title>
+<style>
+  :root { --ink:#111; --line:#999; --soft:#f2f2f2; --mark:#fff6d6; }
+  * { box-sizing: border-box; }
+  body { background:#fff; color:var(--ink); font: 13px/1.35 Arial, Helvetica, sans-serif; margin: 16px; }
+  h1 { font-size: 18px; margin: 0 0 2px; }
+  h2 { font-size: 15px; margin: 18px 0 6px; }
+  .sub { color:#444; margin-bottom: 10px; }
+  .head { display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px 14px; margin: 8px 0 4px; }
+  .head div { border-bottom: 1px solid var(--line); padding: 6px 0 2px; white-space: nowrap; }
+  .head b { font-weight: 600; }
+  table { width:100%; border-collapse: collapse; margin-top: 6px; }
+  th, td { border:1px solid var(--line); padding: 5px 6px; text-align:left; vertical-align: middle; }
+  th { background: var(--soft); font-size: 12px; }
+  td.n { width: 34px; text-align:center; }
+  td.id { width: 92px; font-family: Consolas, monospace; font-size: 11px; color:#333; }
+  td.box { width: 62px; }
+  td.real { width: 150px; }
+  tr.unk td.name { background: var(--mark); font-style: italic; }
+  .rules { border:1px solid var(--line); padding: 8px 10px; margin: 10px 0; background: #fafafa; }
+  .rules li { margin: 2px 0; }
+  .foot { margin-top: 8px; color:#444; font-size: 12px; }
+  .page { page-break-after: always; }
+  @media print {
+    body { margin: 10mm; }
+    .noprint { display:none; }
+  }
+  @media (max-width: 640px) {
+    .head { grid-template-columns: 1fr 1fr; }
+    td.id { display:none; } th.id { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>Smart-Tega: Route 101 passenger counting sheet</h1>
+  <div class="sub">INSY 8311 Capstone · NDAMUKUNDA Gasana Elie · 20251SEN096 · Group C · Stop list from the Kigali GTFS (GoMetro 2019)</div>
+
+  <div class="rules">
+    <b>How to count (one sheet per trip)</b>
+    <ol>
+      <li>Fill in the header <b>before the bus leaves</b>: date, start time, bus type and the <b>capacity written inside the bus</b> (seated + standing).</li>
+      <li>At every stop: count people who get <b>ON</b> and who get <b>OFF</b>. Write <b>0</b> if nobody, and leave the line empty if the bus did not stop.</li>
+      <li>Write the time the bus <b>leaves</b> the stop.</li>
+      <li>For stops marked <i>Unknown</i> (yellow), write the <b>real name</b> you see or hear.</li>
+      <li>Count people only. <b>No names, no photos of faces, no phone numbers.</b></li>
+    </ol>
+  </div>
+
+  <h2>Trip A: Direction 1 · Remera bus park → Down Town (morning peak 07:00–08:00)</h2>
+  <div class="head">
+    <div><b>Date:</b> ____/____/2026</div>
+    <div><b>Start time:</b> ____:____</div>
+    <div><b>Bus type:</b> big / coaster</div>
+    <div><b>Capacity:</b> ____ seats + ____ standing</div>
+    <div><b>People on board at start:</b> ____</div>
+    <div><b>Operator:</b> KBS / other ______</div>
+    <div><b>Weather:</b> dry / rain</div>
+    <div><b>Sheet no.:</b> ____</div>
+  </div>
+  <table>
+    <thead><tr><th>#</th><th class="id">GTFS stop_id</th><th>Stop (GTFS name)</th><th>Real name (if Unknown)</th><th>Time left</th><th>ON</th><th>OFF</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="id">24727495</td><td class="name">remera bus park</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr class="unk"><td class="n">2</td><td class="id">1000000006</td><td class="name">Unknown</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr class="unk"><td class="n">3</td><td class="id">1000000007</td><td class="name">Unknown</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">4</td><td class="id">24727496</td><td class="name">sonatubes stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">5</td><td class="id">24727497</td><td class="name">Cher stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">6</td><td class="id">24727498</td><td class="name">rwandex stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">7</td><td class="id">24727499</td><td class="name">Mironko stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">8</td><td class="id">24727500</td><td class="name">q Zaire stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">9</td><td class="id">24727501</td><td class="name">ku mazi stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr class="unk"><td class="n">10</td><td class="id">1000000008</td><td class="name">Unknown</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">11</td><td class="id">24727502</td><td class="name">St paul</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">12</td><td class="id">24727503</td><td class="name">rubangura stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">13</td><td class="id">24727504</td><td class="name">down town bus stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr class="unk"><td class="n">14</td><td class="id">24727505</td><td class="name">Unknown</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">+</td><td class="id"></td><td class="name">(extra stop not in list)</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">+</td><td class="id"></td><td class="name">(extra stop not in list)</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+    </tbody>
+  </table>
+  <div class="foot">Notes (traffic jam, people left waiting at a stop because the bus was full, etc.): ______________________________________________</div>
+</div>
+
+<div class="page">
+  <h1>Smart-Tega: Route 101 passenger counting sheet</h1>
+  <div class="sub">INSY 8311 Capstone · NDAMUKUNDA Gasana Elie · 20251SEN096 · Group C · Stop list from the Kigali GTFS (GoMetro 2019)</div>
+
+  <h2>Trip B: Direction 0 · Kigali / CHUK → Remera bus park (return trip, or off-peak 11:00–13:00)</h2>
+  <div class="head">
+    <div><b>Date:</b> ____/____/2026</div>
+    <div><b>Start time:</b> ____:____</div>
+    <div><b>Bus type:</b> big / coaster</div>
+    <div><b>Capacity:</b> ____ seats + ____ standing</div>
+    <div><b>People on board at start:</b> ____</div>
+    <div><b>Operator:</b> KBS / other ______</div>
+    <div><b>Weather:</b> dry / rain</div>
+    <div><b>Sheet no.:</b> ____</div>
+  </div>
+  <table>
+    <thead><tr><th>#</th><th class="id">GTFS stop_id</th><th>Stop (GTFS name)</th><th>Real name (if Unknown)</th><th>Time left</th><th>ON</th><th>OFF</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="id">24729979</td><td class="name">q Kigali stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">2</td><td class="id">24729991</td><td class="name">chuk</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">3</td><td class="id">24729992</td><td class="name">Notre Dame stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">4</td><td class="id">24729993</td><td class="name">ku nkurunziza stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">5</td><td class="id">24729994</td><td class="name">city market</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">6</td><td class="id">24729995</td><td class="name">city plaza</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr class="unk"><td class="n">7</td><td class="id">1000000002</td><td class="name">Unknown</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">8</td><td class="id">24729996</td><td class="name">ape rugunga stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">9</td><td class="id">24729997</td><td class="name">mironko stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">10</td><td class="id">24729998</td><td class="name">rwandex stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">11</td><td class="id">24729999</td><td class="name">amasezerano stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">12</td><td class="id">24730000</td><td class="name">Cher stop</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">13</td><td class="id">24730001</td><td class="name">sonatubes</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">14</td><td class="id">24730002</td><td class="name">Goodyear</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">15</td><td class="id">24730003</td><td class="name">prince house</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">16</td><td class="id">24730004</td><td class="name">remera bus park</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">+</td><td class="id"></td><td class="name">(extra stop not in list)</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+      <tr><td class="n">+</td><td class="id"></td><td class="name">(extra stop not in list)</td><td class="real"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+    </tbody>
+  </table>
+  <div class="foot">Notes (traffic jam, people left waiting at a stop because the bus was full, etc.): ______________________________________________</div>
+</div>
+
+<p class="noprint">Print with Ctrl+P (A4, portrait). Print 2 copies of each page so you have spare sheets.</p>
+</body>
+</html>
