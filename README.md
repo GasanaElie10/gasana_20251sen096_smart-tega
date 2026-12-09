@@ -1,6 +1,5 @@
 # Smart-Tega: Bus Overcrowding and Peak-Demand Monitor
 
-*"Tega" means "catch a bus" in Kinyarwanda.*
 
 | | |
 |---|---|
