@@ -12,6 +12,16 @@
 
 > **One-line pitch:** we count people getting on and off each bus, and warn when a bus is too full.
 
+## Phase Progress
+| Phase | Focus | Status | Where |
+|---|---|---|---|
+| 0 | Research, data source, proposal | ✅ Done | [research log](docs/research/research_log.md) · [proposal](docs/proposal/) · [slides](docs/presentation/) |
+| I | Business process modeling (BPMN) | ✅ Done | [Phase I section](#phase-i--business-process-modeling) · [docs/business_process/](docs/business_process/) |
+| II | Data sourcing and normalization | ✅ Done | [dataset card](data/dataset_card.md) · [normalization](docs/design/normalization.md) |
+| III | Database (PDB) creation | ✅ Done | [database/setup/](database/setup/) · [screenshots/](screenshots/) |
+| IV | Tables, data loading and validation | 🔄 In progress | [ERD](docs/design/erd.png) · [data dictionary](docs/design/data_dictionary.md) · [database/ddl/](database/ddl/) |
+| V–VII | PL/SQL, triggers and auditing, innovation and final presentation | ⏳ Planned | |
+
 ## Problem Statement
 At peak hours in Kigali, some buses are packed and riders are left waiting at the stop for the next one, while other buses on other routes or at other hours run half empty. Bus operators and the regulator (RURA) do not have a simple view of **which route, at which hour, is overloaded**. Passenger data exists (Tap&Go card taps, GoMetro surveys), but it is either confidential or used only for fares. Without that view, operators cannot move or add buses where they are really needed.
 
@@ -39,20 +49,31 @@ Why a survey: Kigali bus passenger counts are not public (the GoMetro survey dat
 **Option: Analytics dashboard. Tool: Microsoft Power BI**, connected live to the Oracle database.
 A **heatmap of how full buses are by route and hour** (green = space, red = over capacity), with filters for route, direction and day, plus a list of open overload alerts. The business rules (load calculation, overload detection) stay in PL/SQL; Power BI only reads the views.
 
-## Planned Tables
-| Table | Stores | Relationships |
-|---|---|---|
-| `ROUTE` | A bus route (e.g. 101 Remera – CBD) and its operator | 1 route → many trips |
-| `STOP` | One real bus stop (name, GPS), with GTFS duplicates merged | 1 stop → many trip stops |
-| `TRIP` | One scheduled bus run of a route in one direction, with its frequency (e.g. every 20 min, 06:00–10:00) | many trips → 1 route |
-| `TRIP_STOP` | The order and time of each stop on a trip (junction between TRIP and STOP) | many-to-many TRIP ↔ STOP |
-| `BUS_TYPE` | Bus category and capacity (seated + standing) | 1 type → many counted trips |
-| `COUNT_TRIP` | One trip I actually counted (date, start time, bus type) | many → 1 trip, many → 1 bus type |
-| `PASSENGER_COUNT` | Boardings and alightings at one stop on one counted trip, and the calculated load | many → 1 count trip, many → 1 stop |
-| `OVERLOAD_ALERT` | An alert raised when the load is higher than the capacity | many → 1 passenger count |
-| `AUDIT_LOG` | Who changed what and when, including denied actions (Phase VI) | n/a |
+## Database Design
+13 tables in Third Normal Form, built in PDB `c_20251sen096_gasana_stega_db` (tables in tablespace `SMARTTEGA_DATA`, indexes in `SMARTTEGA_IDX`).
 
-*(Final design comes in Phase II, after normalization.)*
+![Smart-Tega ERD](docs/design/erd.png)
+
+| Table | Source | Stores |
+|---|---|---|
+| `AGENCY` | Kigali GTFS | A bus operator, e.g. KBS |
+| `FARE` | Kigali GTFS | A ticket price in RWF |
+| `ROUTE` | Kigali GTFS | A bus route, e.g. 101 Remera – CBD, with its operator and fare |
+| `SERVICE_CALENDAR` | Kigali GTFS | On which days a group of trips runs (weekdays / weekend) |
+| `TRIP` | Kigali GTFS | One trip pattern of a route in one direction |
+| `TRIP_FREQUENCY` | Kigali GTFS | Time window in which a trip repeats, e.g. every 20 min, 06:00–10:00 |
+| `STOP` | Kigali GTFS | One real bus stop (name, GPS); raw GTFS copies merged by GPS |
+| `TRIP_STOP` | Kigali GTFS | Order and time of each stop on a trip (junction TRIP ↔ STOP) |
+| `BUS_TYPE` | My survey | Bus category and capacity (seated + standing) |
+| `COUNT_TRIP` | My survey | One bus ride I counted (one paper sheet) |
+| `PASSENGER_COUNT` | My survey | People getting on and off at one stop of a counted ride; the load on board is calculated, not stored |
+| `OVERLOAD_ALERT` | Trigger | An alert raised when the load is higher than the bus capacity |
+| `AUDIT_LOG` | Trigger | Who changed what and when, including denied actions (Phase VI) |
+
+Design documents:
+- [Normalization UNF → 3NF and field mapping](docs/design/normalization.md)
+- [Data dictionary: data types, constraints, delete rules](docs/design/data_dictionary.md)
+- ERD source: [erd.drawio](docs/design/erd.drawio) (diagrams.net)
 
 ## Planned PL/SQL Features
 | Feature | Where it is used |
@@ -75,7 +96,7 @@ docs/research/       research log
 docs/proposal/       project proposal
 docs/presentation/   slides
 docs/business_process/  Phase I BPMN diagram and explanation
-docs/design/         normalization, ERD, data dictionary (Phase II)
+docs/design/         normalization, ERD, data dictionary (Phase II, updated in Phase IV)
 database/setup/      PDB, user, tablespaces (Phase III)
 database/ddl/ dml/ tests/   tables, loading, tests (Phase IV)
 queries/             test queries
@@ -85,8 +106,9 @@ screenshots/         evidence
 
 ## Phase I – Business Process Modeling
 - **Process:** Recording passengers on and off at each stop, detecting overcrowded buses, and the nightly peak-demand report
-- **Modeling tool:** BPMN swimlane diagram
+- **Modeling tool:** diagrams.net (draw.io), BPMN swimlane diagram
 - **Published diagram link:** [BPMN diagram (Google Drive)](https://drive.google.com/file/d/10lxQRU8lcPoHQkBdxnsygNnj_7DXJ7ia/view?usp=sharing)
+- **Diagram (PDF):** [business_process_diagram.pdf](docs/business_process/business_process_diagram.pdf)
 - **Explanation:** [business_process_explanation.pdf](docs/business_process/business_process_explanation.pdf)
 
 ## References (APA)

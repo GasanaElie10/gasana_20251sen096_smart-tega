@@ -228,7 +228,7 @@ In the raw file **each trip has its own copy of each stop**: 2,607 stop records 
 | 24626210 | sonatube | -1.967341 | 30.102729 |
 | 22907890 | sonatube | -1.967943 | 30.101959 |
 
-In 3NF, **STOP holds one row per real place**. The copies are merged by **GPS distance** (stops a few metres apart are the same place), **not by name**: "sonatube(s)" appears at points up to about 2 km apart (a long road junction), and 1,749 stops have no name at all. TRIP_STOP keeps the original GTFS stop id so every row can be traced back to the raw file. The exact merge rule (distance threshold) is applied during cleaning in Phase IV.
+In 3NF, **STOP holds one row per real place**. The copies are merged by **GPS distance** (stops a few metres apart are the same place), **not by name**: "sonatube(s)" appears at points up to about 2 km apart (a long road junction), and 1,749 stops have no name at all. TRIP_STOP keeps the original GTFS stop id so every row can be traced back to the raw file. The merge rule, fixed in Phase IV: GPS rounded to 4 decimals (about 11 m), which turns 2,607 raw stop ids into about 2,075 real places. The original id is **not unique** in TRIP_STOP: raw id 30459523 is used twice in `stop_times.txt`.
 
 ### 2.6 Survey data: from counting sheet to 3NF
 
@@ -268,7 +268,7 @@ In 3NF, **STOP holds one row per real place**. The copies are merged by **GPS di
 
 ### 2.7 System tables
 
-**OVERLOAD_ALERT** (`alert_id`) → `count_trip_id`, `stop_sequence`, load, capacity, created_at, status. It is created by a trigger, not loaded from the raw data.
+**OVERLOAD_ALERT** (`alert_id`) → `count_trip_id`, `stop_sequence`, passenger_load, capacity, created_at, status. It is created by a trigger, not loaded from the raw data.
 **AUDIT_LOG** (`audit_id`) → table, action, username, time, allowed/denied. It is created by triggers, has no foreign keys, and keeps history even when the rows it describes are deleted.
 
 ## 3. Field mapping: raw field → table.column (Task 5)
@@ -309,9 +309,9 @@ Every raw field either goes to a table column or is dropped with a reason. The *
 | `frequencies.trip_id` | TRIP_FREQUENCY.trip_id (FK → TRIP) | text → number |
 | `frequencies.start_time`, `end_time` | TRIP_FREQUENCY.start_time, end_time | text `HH:MI:SS` → time (seconds after midnight or INTERVAL) |
 | `frequencies.headway_secs` | TRIP_FREQUENCY.headway_secs | text → number; must be > 0 (values 240–2,880) |
-| `stops.stop_id` | TRIP_STOP.gtfs_stop_id (kept for tracing) | text → number; used to build the merge map raw stop → STOP |
+| `stops.stop_id` | TRIP_STOP.gtfs_stop_id (kept for tracing, not unique) | text → number; used to build the merge map raw stop → STOP |
 | `stops.stop_name` | STOP.stop_name | trim; one spelling per place (82 places have 2–6 spellings); `Unknown` (1,749) → NULL until named by survey |
-| `stops.stop_lat`, `stop_lon` | STOP.latitude, longitude | text → number (6 decimals); copies of one place merged by GPS distance |
+| `stops.stop_lat`, `stop_lon` | STOP.latitude, longitude | text → number (6 decimals); copies of one place merged by GPS rounded to 4 decimals (≈ 11 m) |
 | `stop_times.trip_id` | TRIP_STOP.trip_id (FK → TRIP) | text → number |
 | `stop_times.stop_sequence` | TRIP_STOP.stop_sequence | text → number |
 | `stop_times.stop_id` | TRIP_STOP.stop_id (FK → STOP) | replaced by the merged STOP id through the merge map |
