@@ -139,9 +139,35 @@ ALTER TABLE overload_alert ADD CONSTRAINT fk_overload_alert_passenger_count
   ON DELETE CASCADE;                                                              -- CASCADE
 
 -- ---------------------------------------------------------------------
--- 4. Proof: status of every constraint (Task 3 asks for this)
+-- 4. Rename the NOT NULL constraints Oracle creates by itself for
+--    IDENTITY columns (bus_type_id, stop_id, audit_id, count_trip_id,
+--    alert_id). Oracle names them SYS_C..., which the spec forbids, so
+--    each one becomes nn_<table>_<column>. The SYS_C numbers differ on
+--    every database, so the block finds them in the data dictionary.
+-- ---------------------------------------------------------------------
+SET SERVEROUTPUT ON
+DECLARE
+  v_col  VARCHAR2(128);
+  v_new  VARCHAR2(128);
+BEGIN
+  FOR c IN (SELECT constraint_name, table_name, search_condition_vc
+            FROM   user_constraints
+            WHERE  constraint_type = 'C'
+            AND    constraint_name LIKE 'SYS\_C%' ESCAPE '\') LOOP
+    v_col := REGEXP_SUBSTR(c.search_condition_vc, '"([^"]+)"', 1, 1, NULL, 1);
+    v_new := 'NN_' || c.table_name || '_' || v_col;
+    EXECUTE IMMEDIATE 'ALTER TABLE ' || c.table_name ||
+                      ' RENAME CONSTRAINT ' || c.constraint_name || ' TO ' || v_new;
+    DBMS_OUTPUT.PUT_LINE(c.constraint_name || ' renamed to ' || v_new);
+  END LOOP;
+END;
+/
+
+-- ---------------------------------------------------------------------
+-- 5. Proof: status of every constraint (Task 3 asks for this)
 --    Expect: STATUS = ENABLED, VALIDATED = VALIDATED, and no SYS_C names
 -- ---------------------------------------------------------------------
+SET PAGESIZE 200 LINESIZE 140   -- one header for the whole list
 COLUMN constraint_name FORMAT A34
 COLUMN table_name      FORMAT A16
 COLUMN type            FORMAT A11
