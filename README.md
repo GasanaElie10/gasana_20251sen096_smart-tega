@@ -20,7 +20,8 @@
 | II | Data sourcing and normalization | ✅ Done | [dataset card](data/dataset_card.md) · [normalization](docs/design/normalization.md) |
 | III | Database (PDB) creation | ✅ Done | [database/setup/](database/setup/) · [screenshots/](screenshots/) |
 | IV | Tables, data loading and validation | ✅ Done (GTFS data loaded; route 101 survey counts load with `07b_load_survey.sql` after the ride) | [ERD](docs/design/erd.png) · [data dictionary](docs/design/data_dictionary.md) · [database/ddl/](database/ddl/) · [database/dml/](database/dml/) · [database/tests/](database/tests/) · [queries/](queries/) · [screenshots/](screenshots/) |
-| V–VII | PL/SQL, triggers and auditing, innovation and final presentation | ⏳ Planned | |
+| V | PL/SQL development: functions, procedures, package, cursor, bulk, window functions, transactions | ✅ Done (45/45 tests pass) | [plsql/README.md](plsql/README.md), [plsql/](plsql/), [tests/](tests/), [test results](tests/test_results.md) |
+| VI–VII | Triggers and auditing, innovation and final presentation | ⏳ Planned | |
 
 ## Problem Statement
 At peak hours in Kigali, some buses are packed and riders are left waiting at the stop for the next one, while other buses on other routes or at other hours run half empty. Bus operators and the regulator (RURA) do not have a simple view of **which route, at which hour, is overloaded**. Passenger data exists (Tap&Go card taps, GoMetro surveys), but it is either confidential or used only for fares. Without that view, operators cannot move or add buses where they are really needed.
