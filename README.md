@@ -19,7 +19,7 @@
 | I | Business process modeling (BPMN) | ✅ Done | [Phase I section](#phase-i--business-process-modeling) · [docs/business_process/](docs/business_process/) |
 | II | Data sourcing and normalization | ✅ Done | [dataset card](data/dataset_card.md) · [normalization](docs/design/normalization.md) |
 | III | Database (PDB) creation | ✅ Done | [database/setup/](database/setup/) · [screenshots/](screenshots/) |
-| IV | Tables, data loading and validation | 🔄 In progress | [ERD](docs/design/erd.png) · [data dictionary](docs/design/data_dictionary.md) · [database/ddl/](database/ddl/) |
+| IV | Tables, data loading and validation | ✅ Done (GTFS data loaded; route 101 survey counts load with `07b_load_survey.sql` after the ride) | [ERD](docs/design/erd.png) · [data dictionary](docs/design/data_dictionary.md) · [database/ddl/](database/ddl/) · [database/dml/](database/dml/) · [database/tests/](database/tests/) · [queries/](queries/) · [screenshots/](screenshots/) |
 | V–VII | PL/SQL, triggers and auditing, innovation and final presentation | ⏳ Planned | |
 
 ## Problem Statement

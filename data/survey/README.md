@@ -27,7 +27,7 @@ That calculation is what the database (and later a PL/SQL function) uses to flag
 |---|---|
 | `route101_counting_sheet.html` | Printable sheet (open in a browser → Ctrl+P) |
 | `survey_counts_template.csv` | Empty CSV to type the paper counts into after the trip (one row per stop) |
-| `route101_counts.csv` | *(after the survey)* The typed counts: the raw survey data. Do not edit after typing |
+| `route101_counts.csv` | *(after the survey)* The typed counts: the raw survey data. Do not edit after typing. Loaded into the database by [`database/dml/07b_load_survey.sql`](../../database/dml/07b_load_survey.sql) |
 
 ## Survey log
 | Sheet | Date | Direction | Start time | Bus type | Capacity | Notes |
