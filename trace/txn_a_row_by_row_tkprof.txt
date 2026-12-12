@@ -1,0 +1,643 @@
+
+TKPROF: Release 23.0.0.0.0 - Development on Sat Dec 12 16:51:23 2026
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\app\GASANA\product\26ai\diag\rdbms\free\free\trace\free_ora_18592_TXN_A_ROW_BY_ROW.trc
+Trace file version:
+   Version 23.26.4.0.0
+   Build label:    RDBMS_23.26.4.0.0DBRU_WINDOWS.X64_261007.2
+Sort options: exeela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute     29      0.00       0.07          0          0         29           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       29      0.00       0.07          0          0         29           0
+
+Misses in library cache during parse: 0
+Parsing user id: 136     (recursive depth: 3)
+********************************************************************************
+
+SQL ID: 1mfqatjv0qspy Plan Hash: 0
+
+INSERT INTO PASSENGER_COUNT (COUNT_TRIP_ID, STOP_SEQUENCE, STOP_ID, TIME_LEFT,
+   BOARDINGS, ALIGHTINGS, NOTES) 
+VALUES
+ (:B7 , :B6 , :B5 , :B4 , :B3 , :B2 , :B1 )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     14      0.05       0.05          0          1        119          14
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       15      0.05       0.05          0          1        119          14
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  PASSENGER_COUNT (cr=31 pr=0 pw=0 time=9571 us starts=1 direct read=0 direct write=0)
+
+********************************************************************************
+
+SQL ID: 2tk61asfgcphg Plan Hash: 0
+
+DECLARE SqlDevBind1Z_1 VARCHAR2(32767):=:SqlDevBind1ZInit1; SqlDevBind1Z_2 VARCHAR2(32767):=:SqlDevBind1ZInit2;  BEGIN DECLARE
+  v_id    count_trip.count_trip_id%TYPE;
+  v_load  NUMBER;
+  v_pct   NUMBER;
+BEGIN
+  prc_start_count_trip(24727494, TO_CHAR( SqlDevBind1Z_2), 8801, DATE '2026-12-19',
+                       INTERVAL '0 07:10:00' DAY TO SECOND, 4, TO_CHAR( SqlDevBind1Z_1), v_id);
+  v_load := 4;
+  FOR r IN (SELECT stop_sequence FROM trip_stop
+            WHERE trip_id = 24727494 ORDER BY stop_sequence) LOOP
+    prc_record_count(v_id, r.stop_sequence,
+                     CASE WHEN r.stop_sequence <= 4 THEN 12 ELSE 1 END,
+                     CASE WHEN r.stop_sequence >  6 THEN 6  ELSE 0 END,
+                     p_load => v_load, p_occupancy_pct => v_pct);
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('Transaction A: 14 stops saved one by one, final load ' || v_load);
+END;
+ :AUXSQLDBIND2:=SqlDevBind1Z_1; :AUXSQLDBIND1:=SqlDevBind1Z_2;  END;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.01       0.04          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.05          0          0          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 136  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  Allocate CGA memory from OS                     3        0.00          0.00
+  Allocate UGA memory from OS                     3        0.00          0.00
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 1sy1yx9hhwg2h Plan Hash: 2077671107
+
+INSERT INTO OVERLOAD_ALERT (COUNT_TRIP_ID, STOP_SEQUENCE, PASSENGER_LOAD, 
+  CAPACITY) SELECT L.COUNT_TRIP_ID, L.STOP_SEQUENCE, L.LOAD_AFTER_STOP, 
+  L.CAPACITY FROM VW_STOP_LOAD L WHERE L.COUNT_TRIP_ID = :B2 AND 
+  L.OCCUPANCY_PCT > :B1 AND NOT EXISTS (SELECT 1 FROM OVERLOAD_ALERT A WHERE 
+  A.COUNT_TRIP_ID = L.COUNT_TRIP_ID AND A.STOP_SEQUENCE = L.STOP_SEQUENCE)
+
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     14      0.02       0.04          0        331         42           6
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       15      0.02       0.04          0        331         42           6
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  OVERLOAD_ALERT (cr=16 pr=0 pw=0 time=2721 us starts=1 direct read=0 direct write=0)
+         0          0          0   SEQUENCE  ISEQ$$_73520 (cr=14 pr=0 pw=0 time=277 us starts=1 direct read=0 direct write=0)
+         0          0          0    NESTED LOOPS ANTI (cr=14 pr=0 pw=0 time=240 us starts=1 direct read=0 direct write=0 cost=7 size=78 card=1)
+         0          0          0     VIEW  (cr=14 pr=0 pw=0 time=216 us starts=1 direct read=0 direct write=0 cost=7 size=52 card=1)
+         1          1          1      WINDOW SORT (cr=14 pr=0 pw=0 time=204 us starts=1 direct read=0 direct write=0 cost=7 size=166 card=1)
+         1          1          1       NESTED LOOPS  (cr=14 pr=0 pw=0 time=152 us starts=1 direct read=0 direct write=0 cost=6 size=166 card=1)
+         1          1          1        NESTED LOOPS  (cr=12 pr=0 pw=0 time=141 us starts=1 direct read=0 direct write=0 cost=6 size=162 card=1)
+         1          1          1         NESTED LOOPS  (cr=5 pr=0 pw=0 time=56 us starts=1 direct read=0 direct write=0 cost=3 size=97 card=1)
+         1          1          1          NESTED LOOPS  (cr=4 pr=0 pw=0 time=49 us starts=1 direct read=0 direct write=0 cost=3 size=91 card=1)
+         1          1          1           TABLE ACCESS BY INDEX ROWID COUNT_TRIP (cr=2 pr=0 pw=0 time=36 us starts=1 direct read=0 direct write=0 cost=2 size=52 card=1)
+         1          1          1            INDEX UNIQUE SCAN PK_COUNT_TRIP (cr=1 pr=0 pw=0 time=22 us starts=1 direct read=0 direct write=0 cost=1 size=0 card=1)(object id 73517)
+         1          1          1           TABLE ACCESS BY INDEX ROWID BUS_TYPE (cr=2 pr=0 pw=0 time=10 us starts=1 direct read=0 direct write=0 cost=1 size=39 card=1)
+         1          1          1            INDEX UNIQUE SCAN PK_BUS_TYPE (cr=1 pr=0 pw=0 time=4 us starts=1 direct read=0 direct write=0 cost=0 size=0 card=1)(object id 73500)
+         1          1          1          INDEX UNIQUE SCAN PK_TRIP (cr=1 pr=0 pw=0 time=6 us starts=1 direct read=0 direct write=0 cost=0 size=6 card=1)(object id 73510)
+         1          1          1         TABLE ACCESS FULL PASSENGER_COUNT (cr=7 pr=0 pw=0 time=82 us starts=1 direct read=0 direct write=0 cost=3 size=65 card=1)
+         1          1          1        INDEX UNIQUE SCAN PK_STOP (cr=2 pr=0 pw=0 time=8 us starts=1 direct read=0 direct write=0 cost=0 size=4 card=1)(object id 73503)
+         0          0          0     INDEX UNIQUE SCAN UQ_OVERLOAD_ALERT_COUNT_TRIP_ID (cr=0 pr=0 pw=0 time=0 us starts=0 direct read=0 direct write=0 cost=0 size=26 card=1)(object id 73527)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  Allocate UGA memory from OS                     1        0.00          0.00
+  sequence cache replenishment                    1        0.00          0.00
+********************************************************************************
+
+SQL ID: 2amsnatqbzm6p Plan Hash: 555977565
+
+INSERT INTO AUDIT_LOG (TABLE_NAME, ACTION, USERNAME, ACTION_TIME, STATUS, 
+  DETAILS) 
+VALUES
+ (:B4 , :B3 , SYS_CONTEXT('USERENV', 'SESSION_USER'), SYSTIMESTAMP, :B2 , :B1 
+  )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     29      0.00       0.03          0          0        150          29
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       30      0.00       0.03          0          0        150          29
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 3)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  AUDIT_LOG (cr=0 pr=0 pw=0 time=14992 us starts=1 direct read=0 direct write=0)
+         1          1          1   SEQUENCE  ISEQ$$_73504 (cr=0 pr=0 pw=0 time=115 us starts=1 direct read=0 direct write=0)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  asynch descriptor resize                        1        0.00          0.00
+  Disk file operations I/O                        1        0.01          0.01
+  sequence cache replenishment                    2        0.00          0.00
+********************************************************************************
+
+SQL ID: fjgjx4hv52199 Plan Hash: 2936697839
+
+SELECT B.SEATED_CAPACITY, B.STANDING_CAPACITY 
+FROM
+ COUNT_TRIP C JOIN BUS_TYPE B ON B.BUS_TYPE_ID = C.BUS_TYPE_ID WHERE 
+  C.COUNT_TRIP_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     14      0.00       0.00          0          0          0           0
+Fetch       14      0.00       0.00          0         56          0          14
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       29      0.00       0.00          0         56          0          14
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  NESTED LOOPS  (cr=4 pr=0 pw=0 time=51 us starts=1 direct read=0 direct write=0 cost=3 size=65 card=1)
+         1          1          1   TABLE ACCESS BY INDEX ROWID COUNT_TRIP (cr=2 pr=0 pw=0 time=35 us starts=1 direct read=0 direct write=0 cost=2 size=26 card=1)
+         1          1          1    INDEX UNIQUE SCAN PK_COUNT_TRIP (cr=1 pr=0 pw=0 time=22 us starts=1 direct read=0 direct write=0 cost=1 size=0 card=1)(object id 73517)
+         1          1          1   TABLE ACCESS BY INDEX ROWID BUS_TYPE (cr=2 pr=0 pw=0 time=12 us starts=1 direct read=0 direct write=0 cost=1 size=39 card=1)
+         1          1          1    INDEX UNIQUE SCAN PK_BUS_TYPE (cr=1 pr=0 pw=0 time=6 us starts=1 direct read=0 direct write=0 cost=0 size=0 card=1)(object id 73500)
+
+********************************************************************************
+
+SQL ID: 8h6y1xswg6zyu Plan Hash: 2134115728
+
+INSERT INTO COUNT_TRIP (TRIP_ID, BUS_TYPE_ID, SHEET_NO, COUNT_DATE, 
+  START_TIME, START_LOAD, WEATHER) 
+VALUES
+ (:B7 , :B6 , :B5 , :B4 , :B3 , :B2 , :B1 ) RETURNING COUNT_TRIP_ID INTO :O0 
+ 
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          1         21           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          1         21           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  LOAD TABLE CONVENTIONAL  COUNT_TRIP (cr=2 pr=0 pw=0 time=17657 us starts=1 direct read=0 direct write=0)
+         1          1          1   SEQUENCE  ISEQ$$_73515 (cr=0 pr=0 pw=0 time=38 us starts=1 direct read=0 direct write=0)
+
+********************************************************************************
+
+SQL ID: 72xxzr2nnt626 Plan Hash: 4237693500
+
+SELECT HOLIDAY_NAME 
+FROM
+ HOLIDAYS WHERE HOLIDAY_DATE = :B2 AND HOLIDAY_DATE BETWEEN TRUNC(:B1 , 'MM') 
+  AND LAST_DAY(ADD_MONTHS(:B1 , 1))
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     29      0.00       0.00          0          0          0           0
+Fetch       29      0.00       0.00          0         29          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       59      0.00       0.00          0         29          0           0
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 3)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  FILTER  (cr=1 pr=0 pw=0 time=25 us starts=1 direct read=0 direct write=0)
+         0          0          0   TABLE ACCESS BY INDEX ROWID HOLIDAYS (cr=1 pr=0 pw=0 time=17 us starts=1 direct read=0 direct write=0 cost=1 size=41 card=1)
+         0          0          0    INDEX UNIQUE SCAN PK_HOLIDAYS (cr=1 pr=0 pw=0 time=13 us starts=1 direct read=0 direct write=0 cost=1 size=0 card=1)(object id 73911)
+
+********************************************************************************
+
+SQL ID: cfq16rdfbj438 Plan Hash: 0
+
+BEGIN DBMS_SESSION.SESSION_TRACE_ENABLE(waits => TRUE, binds => FALSE); END;
+ 
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        1      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 0
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 136  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 1pb7nxmw360hb Plan Hash: 1278107156
+
+SELECT STOP_SEQUENCE, LOAD_AFTER_STOP 
+FROM
+ VW_STOP_LOAD WHERE COUNT_TRIP_ID = :B1 AND LOAD_AFTER_STOP < 0 ORDER BY 
+  STOP_SEQUENCE FETCH FIRST 1 ROW ONLY
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     14      0.00       0.00          0          0          0           0
+Fetch       14      0.00       0.00          0        286          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       29      0.00       0.01          0        286          0           0
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  COUNT STOPKEY (cr=13 pr=0 pw=0 time=215 us starts=1 direct read=0 direct write=0)
+         0          0          0   VIEW  (cr=13 pr=0 pw=0 time=210 us starts=1 direct read=0 direct write=0 cost=6 size=26 card=1)
+         0          0          0    VIEW  (cr=13 pr=0 pw=0 time=207 us starts=1 direct read=0 direct write=0 cost=6 size=26 card=1)
+         1          1          1     WINDOW SORT (cr=13 pr=0 pw=0 time=203 us starts=1 direct read=0 direct write=0 cost=6 size=140 card=1)
+         1          1          1      NESTED LOOPS  (cr=13 pr=0 pw=0 time=140 us starts=1 direct read=0 direct write=0 cost=5 size=140 card=1)
+         1          1          1       NESTED LOOPS  (cr=11 pr=0 pw=0 time=129 us starts=1 direct read=0 direct write=0 cost=5 size=136 card=1)
+         1          1          1        NESTED LOOPS  (cr=4 pr=0 pw=0 time=51 us starts=1 direct read=0 direct write=0 cost=2 size=71 card=1)
+         1          1          1         NESTED LOOPS  (cr=3 pr=0 pw=0 time=45 us starts=1 direct read=0 direct write=0 cost=2 size=65 card=1)
+         1          1          1          TABLE ACCESS BY INDEX ROWID COUNT_TRIP (cr=2 pr=0 pw=0 time=37 us starts=1 direct read=0 direct write=0 cost=2 size=52 card=1)
+         1          1          1           INDEX UNIQUE SCAN PK_COUNT_TRIP (cr=1 pr=0 pw=0 time=24 us starts=1 direct read=0 direct write=0 cost=1 size=0 card=1)(object id 73517)
+         1          1          1          INDEX UNIQUE SCAN PK_BUS_TYPE (cr=1 pr=0 pw=0 time=5 us starts=1 direct read=0 direct write=0 cost=0 size=13 card=1)(object id 73500)
+         1          1          1         INDEX UNIQUE SCAN PK_TRIP (cr=1 pr=0 pw=0 time=4 us starts=1 direct read=0 direct write=0 cost=0 size=6 card=1)(object id 73510)
+         1          1          1        TABLE ACCESS FULL PASSENGER_COUNT (cr=7 pr=0 pw=0 time=76 us starts=1 direct read=0 direct write=0 cost=3 size=65 card=1)
+         1          1          1       INDEX UNIQUE SCAN PK_STOP (cr=2 pr=0 pw=0 time=6 us starts=1 direct read=0 direct write=0 cost=0 size=4 card=1)(object id 73503)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  Allocate UGA memory from OS                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 61qfhu3gt0s1g Plan Hash: 2890051486
+
+SELECT TRIP_ID 
+FROM
+ COUNT_TRIP WHERE COUNT_TRIP_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     14      0.00       0.00          0          0          0           0
+Fetch       14      0.00       0.00          0         28          0          14
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       29      0.00       0.00          0         28          0          14
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID COUNT_TRIP (cr=2 pr=0 pw=0 time=39 us starts=1 direct read=0 direct write=0 cost=2 size=26 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_COUNT_TRIP (cr=1 pr=0 pw=0 time=26 us starts=1 direct read=0 direct write=0 cost=1 size=0 card=1)(object id 73517)
+
+********************************************************************************
+
+SQL ID: 2zvndx8566h5h Plan Hash: 0
+
+BEGIN DBMS_SESSION.SESSION_TRACE_DISABLE; END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 136  
+********************************************************************************
+
+SQL ID: 67sxdufh41u28 Plan Hash: 1319241269
+
+SELECT COUNT(*) 
+FROM
+ TRIP_STOP WHERE TRIP_ID = :B2 AND STOP_SEQUENCE = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     14      0.00       0.00          0          0          0           0
+Fetch       14      0.00       0.00          0         28          0          14
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       29      0.00       0.00          0         28          0          14
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=2 pr=0 pw=0 time=39 us starts=1 direct read=0 direct write=0)
+         1          1          1   INDEX UNIQUE SCAN PK_TRIP_STOP (cr=2 pr=0 pw=0 time=20 us starts=1 direct read=0 direct write=0 cost=1 size=9 card=1)(object id 73514)
+
+********************************************************************************
+
+SQL ID: g7n0z9b37zzhg Plan Hash: 1120183891
+
+SELECT TS.STOP_ID 
+FROM
+ COUNT_TRIP C JOIN TRIP_STOP TS ON TS.TRIP_ID = C.TRIP_ID WHERE 
+  C.COUNT_TRIP_ID = :B2 AND TS.STOP_SEQUENCE = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     14      0.00       0.00          0          0          0           0
+Fetch       14      0.00       0.00          0         70          0          14
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       29      0.00       0.00          0         70          0          14
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  NESTED LOOPS  (cr=5 pr=0 pw=0 time=59 us starts=1 direct read=0 direct write=0 cost=3 size=39 card=1)
+         1          1          1   TABLE ACCESS BY INDEX ROWID COUNT_TRIP (cr=2 pr=0 pw=0 time=41 us starts=1 direct read=0 direct write=0 cost=2 size=26 card=1)
+         1          1          1    INDEX UNIQUE SCAN PK_COUNT_TRIP (cr=1 pr=0 pw=0 time=25 us starts=1 direct read=0 direct write=0 cost=1 size=0 card=1)(object id 73517)
+         1          1          1   TABLE ACCESS BY INDEX ROWID TRIP_STOP (cr=3 pr=0 pw=0 time=14 us starts=1 direct read=0 direct write=0 cost=1 size=13 card=1)
+         1          1          1    INDEX UNIQUE SCAN PK_TRIP_STOP (cr=2 pr=0 pw=0 time=9 us starts=1 direct read=0 direct write=0 cost=0 size=0 card=1)(object id 73514)
+
+********************************************************************************
+
+SQL ID: 5yaurap8h97nx Plan Hash: 0
+
+declare
+    l_line varchar2(32767);
+    l_done number;
+    l_buffer varchar2(32767) := '';
+    l_lengthbuffer number := 0;
+    l_lengthline number := 0;
+begin 
+  loop 
+    dbms_output.get_line( l_line, l_done ); 
+    if (l_buffer is null) then 
+      l_lengthbuffer := 0; 
+    else 
+      l_lengthbuffer := length(l_buffer); 
+    end if; 
+    if (l_line is null) then 
+      l_lengthline := 0; 
+    else 
+      l_lengthline := length(l_line); 
+    end if; 
+  exit when l_lengthbuffer + l_lengthline > :maxbytes OR l_lengthbuffer + l_lengthline > 32767 OR l_done = 1; 
+  l_buffer := l_buffer || l_line || chr(10); 
+    end loop; 
+    :done := l_done; 
+    :buffer := l_buffer; 
+    :line := l_line; 
+end;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           3
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.00       0.00          0          0          0           3
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       3        0.00          0.00
+  SQL*Net message from client                     3        0.04          0.06
+********************************************************************************
+
+SQL ID: 8zzm20f9qhuza Plan Hash: 3219486132
+
+SELECT COUNT(*) 
+FROM
+ TRIP WHERE TRIP_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=34 us starts=1 direct read=0 direct write=0)
+         1          1          1   INDEX UNIQUE SCAN PK_TRIP (cr=1 pr=0 pw=0 time=16 us starts=1 direct read=0 direct write=0 cost=0 size=6 card=1)(object id 73510)
+
+********************************************************************************
+
+SQL ID: gss5wxv25c6dc Plan Hash: 2291231597
+
+SELECT STOP_SEQUENCE 
+FROM
+ TRIP_STOP WHERE TRIP_ID = 24727494 ORDER BY STOP_SEQUENCE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0          14
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0          14
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        14         14         14  INDEX RANGE SCAN PK_TRIP_STOP (cr=2 pr=0 pw=0 time=30 us starts=1 direct read=0 direct write=0 cost=2 size=126 card=14)(object id 73514)
+
+********************************************************************************
+
+SQL ID: 4fcfakzw12td6 Plan Hash: 1855165936
+
+SELECT BUS_TYPE_ID 
+FROM
+ BUS_TYPE WHERE TYPE_NAME = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 136     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID BUS_TYPE (cr=2 pr=0 pw=0 time=33 us starts=1 direct read=0 direct write=0 cost=2 size=30 card=1)
+         1          1          1   INDEX UNIQUE SCAN UQ_BUS_TYPE_TYPE_NAME (cr=1 pr=0 pw=0 time=22 us starts=1 direct read=0 direct write=0 cost=1 size=0 card=1)(object id 73524)
+
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        5      0.00       0.01          0          0          0           0
+Execute      6      0.01       0.05          0          0          0           6
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       11      0.02       0.06          0          0          0           6
+
+Misses in library cache during parse: 2
+Misses in library cache during execute: 2
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       6        0.00          0.00
+  SQL*Net message from client                     6        0.04          0.06
+  Allocate CGA memory from OS                     3        0.00          0.00
+  Allocate UGA memory from OS                     3        0.00          0.00
+  log file sync                                   1        0.00          0.00
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       14      0.00       0.00          0          0          0           0
+Execute    192      0.09       0.22          0        336        367          53
+Fetch      102      0.01       0.01          0        502          0          72
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      308      0.10       0.23          0        838        367         125
+
+Misses in library cache during parse: 0
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  Allocate UGA memory from OS                     3        0.00          0.00
+  asynch descriptor resize                        1        0.00          0.00
+  Disk file operations I/O                        1        0.01          0.01
+  sequence cache replenishment                    3        0.00          0.00
+
+   19  user  SQL statements in session.
+    1  internal SQL statements in session.
+   20  SQL statements in session.
+********************************************************************************
+Trace file: C:\app\GASANA\product\26ai\diag\rdbms\free\free\trace\free_ora_18592_TXN_A_ROW_BY_ROW.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  
+       1  session in tracefile.
+      19  user  SQL statements in trace file.
+       1  internal SQL statements in trace file.
+      20  SQL statements in trace file.
+      19  unique SQL statements in trace file.
+     817  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

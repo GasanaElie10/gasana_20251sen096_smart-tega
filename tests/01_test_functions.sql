@@ -16,6 +16,12 @@ SELECT USER AS username,
        TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS') AS run_at
 FROM   dual;
 
+-- Phase VI rule: changes are refused on weekdays and holidays. These tests
+-- add rows, so they run on a test weekend (Sat 19 Dec 2026). The audit log
+-- marks every attempt with [TEST DATE]. Cleared at the end of the script.
+BEGIN pkg_rule_clock.set_test_date(DATE '2026-12-19'); END;
+/
+
 -- Test data: 1 bus (30 seated + 40 standing), 1 counted trip with 5 on board,
 -- stop 1: 50 on, stop 2: 30 on, stop 3: 12 off  ->  loads 55, 85, 73
 INSERT INTO bus_type (bus_type_id, type_name, seated_capacity, standing_capacity)
@@ -98,17 +104,33 @@ BEGIN
   check_it('F15', 'invalid', 'fn_occupancy_pct: load -1', 'ORA-20003',
            err_of('fn_occupancy_pct(-1, 70)'));
 
-  -- negative load: 99 get off at stop 3 when only 85 are on board
-  UPDATE passenger_count SET alightings = 99
-  WHERE  count_trip_id = 9000 AND stop_sequence = 3;
-  check_it('F16', 'invalid', 'fn_bus_load: 99 off when 85 on board', 'ORA-20003',
-           err_of('fn_bus_load(9000, 3)'));
+  -- negative load: try to store 99 off at stop 3 when only 85 are on board.
+  -- Since Phase VI the compound trigger refuses it before it can be saved
+  -- (fn_bus_load keeps its own check as a second line of defence).
+  DECLARE
+    v_act VARCHAR2(20);
+  BEGIN
+    BEGIN
+      UPDATE passenger_count SET alightings = 99
+      WHERE  count_trip_id = 9000 AND stop_sequence = 3;
+      v_act := 'no error';
+    EXCEPTION
+      WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('       message: ' || SQLERRM);
+        v_act := 'ORA' || SQLCODE;
+    END;
+    check_it('F16', 'invalid', 'store 99 off when 85 on board (trigger)',
+             'ORA-20003', v_act);
+  END;
 
   DBMS_OUTPUT.PUT_LINE('TOTAL: ' || v_pass || ' PASS, ' || v_fail || ' FAIL');
 END;
 /
 
 ROLLBACK;
+
+BEGIN pkg_rule_clock.clear_test_date; END;
+/
 
 -- Proof that the test left nothing behind
 SELECT (SELECT COUNT(*) FROM bus_type WHERE bus_type_id = 900)

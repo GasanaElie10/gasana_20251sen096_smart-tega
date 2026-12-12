@@ -36,7 +36,7 @@ Test data: a 70-place bus (30 seated + 40 standing), 5 people on board at the st
 | F13 | edge | `fn_occupancy_pct`: empty bus, 0/70 | 0 | 0 | PASS |
 | F14 | invalid | `fn_occupancy_pct`: capacity 0 | ORA-20007 | ORA-20007 | PASS |
 | F15 | invalid | `fn_occupancy_pct`: load −1 | ORA-20003 | ORA-20003 | PASS |
-| F16 | invalid | `fn_bus_load`: 99 off when 85 on board | ORA-20003 | ORA-20003 | PASS |
+| F16 | invalid | store 99 off when 85 on board: refused by the Phase VI compound trigger | ORA-20003 | ORA-20003 | PASS |
 
 ## 02 – Procedures
 | Test | Type | What | Expected | Actual | Result |
@@ -84,3 +84,7 @@ Test sheets: **501** is good (route 101 towards town, 14 stops). **502** is bad:
 RANK  ROUTE  HOUR   TRIPS  PEAK LOAD  PEAK %   FULLEST AFTER STOP        ADVICE
 1     101    07:00  1      54         138.5 %  rwandex stop              ADD A BUS
 ```
+
+## Note after Phase VI
+Since Phase VI, changes are refused on weekdays and public holidays. Tests 01–03 therefore start with `pkg_rule_clock.set_test_date(DATE '2026-12-19')` (a Saturday) and clear it at the end. Their audit rows are marked `[TEST DATE 2026-12-19]`.
+Test F16 now checks that the compound trigger refuses a negative load **before it is stored**. `fn_bus_load` keeps its own check as a second line of defence.

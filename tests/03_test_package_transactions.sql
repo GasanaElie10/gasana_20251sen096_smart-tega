@@ -19,6 +19,12 @@ SELECT USER AS username,
        TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS') AS run_at
 FROM   dual;
 
+-- Phase VI rule: changes are refused on weekdays and holidays. These tests
+-- add rows, so they run on a test weekend (Sat 19 Dec 2026). The audit log
+-- marks every attempt with [TEST DATE]. Cleared at the end of the script.
+BEGIN pkg_rule_clock.set_test_date(DATE '2026-12-19'); END;
+/
+
 INSERT INTO stg_survey (sheet_no, survey_date, trip_start_time, route_id, direction_id,
                         bus_type, capacity_seated, capacity_standing, start_load,
                         weather, stop_sequence, boardings, alightings)
@@ -132,6 +138,9 @@ END;
 /
 
 ROLLBACK;
+
+BEGIN pkg_rule_clock.clear_test_date; END;
+/
 
 SELECT (SELECT COUNT(*) FROM count_trip)
      + (SELECT COUNT(*) FROM passenger_count)
