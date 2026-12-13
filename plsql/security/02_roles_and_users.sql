@@ -55,12 +55,16 @@ GRANT EXECUTE ON prc_record_count       TO smarttega_clerk_role;
 GRANT EXECUTE ON pkg_smart_tega         TO smarttega_clerk_role;
 
 -- ---------------------------------------------------------------- users
-CREATE USER smarttega_viewer IDENTIFIED BY "Viewer_2026"
+-- Passwords are typed when the script runs (never stored in this file).
+SET VERIFY OFF
+ACCEPT viewer_pwd CHAR PROMPT 'Password for SMARTTEGA_VIEWER: ' HIDE
+ACCEPT clerk_pwd  CHAR PROMPT 'Password for SMARTTEGA_CLERK: ' HIDE
+CREATE USER smarttega_viewer IDENTIFIED BY "&viewer_pwd"
   DEFAULT TABLESPACE smarttega_data QUOTA 0 ON smarttega_data;
 GRANT CREATE SESSION        TO smarttega_viewer;
 GRANT smarttega_viewer_role TO smarttega_viewer;
 
-CREATE USER smarttega_clerk IDENTIFIED BY "Clerk_2026"
+CREATE USER smarttega_clerk IDENTIFIED BY "&clerk_pwd"
   DEFAULT TABLESPACE smarttega_data QUOTA 0 ON smarttega_data;
 GRANT CREATE SESSION        TO smarttega_clerk;
 GRANT smarttega_clerk_role  TO smarttega_clerk;

@@ -1,0 +1,113 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="4DCfuKTRlX7Vy3TwjcM8">
+    <mxGraphModel dx="1623" dy="877" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-5" parent="1" style="swimlane;swimlaneCorners=1;startSize=0;" value="" vertex="1">
+          <mxGeometry height="200" width="1210" x="10" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-12" parent="8pb3nkaJdkr2wvWQf7tH-5" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;b style=&quot;line-height: 110%;&quot;&gt;KIGALI GTFS FEED&lt;br&gt;Digital transport&amp;nbsp;&lt;br&gt;routes,trip,stop,stop_time,&lt;br&gt;frequencies&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-14" parent="8pb3nkaJdkr2wvWQf7tH-5" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;b&gt;Download&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;span style=&quot;font-size: 7px;&quot;&gt;&lt;b&gt;kigali_GTFS.zip&lt;br&gt;data/raw/&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="100" x="260" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-13" edge="1" parent="8pb3nkaJdkr2wvWQf7tH-5" source="8pb3nkaJdkr2wvWQf7tH-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-14">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="-120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-16" parent="8pb3nkaJdkr2wvWQf7tH-5" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;font style=&quot;font-size: 7px; line-height: 100%;&quot;&gt;&lt;b&gt;Quality check&lt;/b&gt;&lt;br&gt;row count.headers.CRLFS/BOM&lt;br&gt;GPS range&amp;nbsp;&lt;br&gt;data/dataset_card.md&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="140" x="680" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-15" edge="1" parent="8pb3nkaJdkr2wvWQf7tH-5" source="8pb3nkaJdkr2wvWQf7tH-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-16">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="670" y="-60" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-52" parent="8pb3nkaJdkr2wvWQf7tH-5" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;ROUTE 101 FIELD SURVEY&lt;br&gt;paper sheet:boardings &amp;amp;&lt;br&gt;alightings per stop, survey.csv&lt;br&gt;(data/survey)&lt;br&gt;(simulated test data)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="130" x="950" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-17" parent="1" style="swimlane;swimlaneCorners=1;startSize=0;" value="" vertex="1">
+          <mxGeometry height="200" width="1210" x="10" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-18" parent="8pb3nkaJdkr2wvWQf7tH-17" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;font style=&quot;font-size: 7px; line-height: 100%;&quot;&gt;&lt;b&gt;SETUP&lt;/b&gt;&lt;br&gt;PDB,gasana_admin,tablespace&lt;br&gt;archive log&lt;br&gt;database/setup/01-05&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-19" parent="8pb3nkaJdkr2wvWQf7tH-17" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;b&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;STAGING&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;external&amp;nbsp; table STG_&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;dml/05_staging_load.sql&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="100" x="260" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-20" edge="1" parent="8pb3nkaJdkr2wvWQf7tH-17" source="8pb3nkaJdkr2wvWQf7tH-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="-120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-21" parent="8pb3nkaJdkr2wvWQf7tH-17" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;b&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;CORE TABLE&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;font-size: 7px;&quot;&gt;route,trip,stop,stop_time&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 7px;&quot;&gt;constraint,indexes&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 7px;&quot;&gt;ddl/01_03.dml/07&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="100" x="670" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-24" parent="8pb3nkaJdkr2wvWQf7tH-17" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;b&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;survey_load&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;COUNT_TRIP&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;PASSENGER COUNT&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;dml/07b_load_survey.sql&lt;br&gt;(weekend only)&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="880" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-23" edge="1" parent="8pb3nkaJdkr2wvWQf7tH-17" source="8pb3nkaJdkr2wvWQf7tH-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-24">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1024.1237113402062" y="50" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-49" edge="1" parent="8pb3nkaJdkr2wvWQf7tH-17" source="8pb3nkaJdkr2wvWQf7tH-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-48" parent="8pb3nkaJdkr2wvWQf7tH-17" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;span style=&quot;font-size: 7px;&quot;&gt;&lt;b&gt;CLEANING&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;trim,dedupe,fix type.&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;CLEANING_LOG&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;dml/06_clean.sql&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="100" x="480" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-47" edge="1" parent="8pb3nkaJdkr2wvWQf7tH-17" source="8pb3nkaJdkr2wvWQf7tH-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-48">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="218.52941176470588" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-26" parent="1" style="swimlane;swimlaneCorners=1;startSize=0;" value="" vertex="1">
+          <mxGeometry height="300" width="1210" x="10" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-27" parent="8pb3nkaJdkr2wvWQf7tH-26" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;b&gt;POWER BI INNOVATION&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;b&gt;l&lt;/b&gt;ogs in SMARTTEGA_VIEWER, import,refresh&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;Network - overcrowding heatmap - alerts &amp;amp; load profile&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="180" x="240" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-33" parent="8pb3nkaJdkr2wvWQf7tH-26" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;div style=&quot;line-height: 90%;&quot;&gt;&lt;font style=&quot;font-size: 7px; line-height: 90%;&quot;&gt;&lt;b&gt;SECURITY&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px; line-height: 90%;&quot;&gt;SMARTTEGA_VIEWER:SELECT ON&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px; line-height: 90%;&quot;&gt;5 view only:clerk role:injection &lt;br&gt;safe search&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="140" x="550" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-37" parent="8pb3nkaJdkr2wvWQf7tH-26" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;b&gt;PL/SQL LAYER&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;b&gt;pkg_smart_tega:function&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;b&gt;(capacity,load,occupancy %)&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;b&gt;procedures(start_trip,record&lt;br&gt;count),analytics A1_A5&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="890" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-36" edge="1" parent="8pb3nkaJdkr2wvWQf7tH-26" source="8pb3nkaJdkr2wvWQf7tH-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-37">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="640" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-41" parent="8pb3nkaJdkr2wvWQf7tH-26" style="html=1;dashed=0;whiteSpace=wrap;" value="&lt;div style=&quot;line-height: 100%;&quot;&gt;&lt;font style=&quot;font-size: 7px; line-height: 100%;&quot;&gt;&lt;b&gt;TRIGGER+AUDIT&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;span style=&quot;font-size: 7px; line-height: 100%;&quot;&gt;weekday/holiday rule,compound&lt;br&gt;trigger -&amp;gt; OVERLOAD_ALERT,&lt;br&gt;AUDIT_LOG&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="130" x="1070" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-38" edge="1" parent="8pb3nkaJdkr2wvWQf7tH-26" source="8pb3nkaJdkr2wvWQf7tH-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-41">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="295" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-44" parent="8pb3nkaJdkr2wvWQf7tH-26" style="html=1;dashed=0;whiteSpace=wrap;align=center;" value="&lt;div style=&quot;line-height: 160%;&quot;&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;b style=&quot;font-size: 7px; background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff)); line-height: 160%;&quot;&gt;5 VIEWS&lt;/b&gt;&lt;/div&gt;&lt;font style=&quot;font-size: 7px; line-height: 160%;&quot;&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;VW_ROUTE_SUMMARY&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;VW_ROUTE_STOPS&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;VW_ROUTE_HOUR_LOAD&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;VW_STOP_LOAD&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;VW_OPEN_OVERLOAD_ALERTS&lt;/span&gt;&lt;/div&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="170" x="970" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-43" edge="1" parent="8pb3nkaJdkr2wvWQf7tH-26" source="8pb3nkaJdkr2wvWQf7tH-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-44">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-46" edge="1" parent="1" source="8pb3nkaJdkr2wvWQf7tH-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-50" edge="1" parent="1" source="8pb3nkaJdkr2wvWQf7tH-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8pb3nkaJdkr2wvWQf7tH-54" edge="1" parent="1" source="8pb3nkaJdkr2wvWQf7tH-52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8pb3nkaJdkr2wvWQf7tH-24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

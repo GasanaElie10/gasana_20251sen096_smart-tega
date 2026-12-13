@@ -1,0 +1,92 @@
+{
+  "name": "Smart-Tega",
+  "dataColors": [
+    "#0B6E99",
+    "#F2A541",
+    "#2BB673",
+    "#E4572E",
+    "#6C5B7B",
+    "#1F3A5F",
+    "#7FB7D6",
+    "#B8C4D1"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#16263A",
+  "tableAccent": "#0B6E99",
+  "good": "#2BB673",
+  "neutral": "#F2A541",
+  "bad": "#E4572E",
+  "maximum": "#E4572E",
+  "center": "#F2C14E",
+  "minimum": "#2BB673",
+  "null": "#D9DEE5",
+  "hyperlink": "#0B6E99",
+  "textClasses": {
+    "callout": {
+      "fontSize": 30,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#16263A"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#16263A"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#16263A"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#4A5A6E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E3E8EF"
+              }
+            },
+            "radius": 12
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "preset": "bottomRight",
+            "transparency": 85
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#16263A"
+              }
+            },
+            "fontSize": 13
+          }
+        ]
+      }
+    }
+  }
+}

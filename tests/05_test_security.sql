@@ -94,7 +94,11 @@ END;
 /
 
 -- ======================= PART 2: user WITHOUT the privileges ===============
-CONNECT smarttega_viewer/"Viewer_2026"@localhost:1521/c_20251sen096_gasana_stega_db
+-- Passwords are typed when the test runs (never stored in this file).
+SET VERIFY OFF
+ACCEPT viewer_pwd CHAR PROMPT 'Password for SMARTTEGA_VIEWER: ' HIDE
+ACCEPT clerk_pwd  CHAR PROMPT 'Password for SMARTTEGA_CLERK: ' HIDE
+CONNECT smarttega_viewer/"&viewer_pwd"@localhost:1521/c_20251sen096_gasana_stega_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SELECT USER AS username, SYS_CONTEXT('USERENV','CON_NAME') AS pdb_name FROM dual;
 
@@ -147,7 +151,7 @@ END;
 /
 
 -- ======================= PART 3: clerk (data entry) =========================
-CONNECT smarttega_clerk/"Clerk_2026"@localhost:1521/c_20251sen096_gasana_stega_db
+CONNECT smarttega_clerk/"&clerk_pwd"@localhost:1521/c_20251sen096_gasana_stega_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SELECT USER AS username, SYS_CONTEXT('USERENV','CON_NAME') AS pdb_name FROM dual;
 
